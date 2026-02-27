@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registro de Simpatizantes</title>
+
+<style>
+body {
+    background-image: url("img/logo.jpg");
+    background-size: cover;       
+    background-position: center;  
+    background-repeat: no-repeat; 
+    height: 100vh;
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+.contenedor{
+    background: rgba(255,255,255,0.95);
+    width: 100%;
+    max-width: 500px;
+    margin: 40px auto;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.3);
+}
+
+.logo{
+    display: block;
+    margin: 0 auto 15px auto;
+    width: 120px;
+}
+
+h2{
+    text-align: center;
+    color: #c62828;
+    margin-bottom: 20px;
+}
+
+label{
+    font-weight: bold;
+    font-size: 14px;
+}
+
+input, select{
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+}
+
+button{
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+    margin-top: 5px;
+}
+
+.btn-guardar{
+    background: #c62828;
+    color: white;
+}
+
+.btn-guardar:hover{
+    background: #b71c1c;
+}
+
+.btn-exportar{
+    background: #2e7d32;
+    color: white;
+}
+
+.btn-exportar:hover{
+    background: #1b5e20;
+}
+
+/* MODAL */
+.modal{
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.4);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-contenido{
+    background: #e0e0e0;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    width: 250px;
+}
+
+.icono{
+    font-size: 60px;
+    color: green;
+    margin-bottom: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+<img src="img/logo.jpg" class="logo" alt="Logo">
+
+<h2>Registro de Simpatizantes</h2>
+
+<form id="formulario">
+
+<label>Nombre</label>
+<input type="text" name="nombre" required>
+
+<label>Apellidos</label>
+<input type="text" name="apellidos" required>
+
+<label>Colonia</label>
+<input type="text" name="colonia">
+
+<label>Clave de Elector</label>
+<input type="text" name="clave_elector" maxlength="18" placeholder="18 caracteres máximo">
+
+<label>Teléfono</label>
+<input type="text" name="telefono" maxlength="10">
+
+<label>Estado</label>
+<input type="text" name="estado">
+
+<label>Municipio</label>
+<input type="text" name="municipio">
+
+<label>Sección</label>
+<input type="text" name="seccion">
+
+<label>Localidad</label>
+<input type="text" name="localidad">
+
+<label>Comunidad</label>
+<input type="text" name="comunidad">
+
+<label>Distrito</label>
+<input type="text" name="distrito">
+
+<label>Fuera Offline</label>
+<select name="fuera_offline" required>
+    <option value="No" selected>No</option>
+    <option value="Sí">Sí</option>
+</select>
+
+<label>Coordinador</label>
+<input type="text" name="coordinador" required>
+
+<label>Fecha de Registro</label>
+<input type="date" name="fecha_registro" required>
+
+<button type="submit" class="btn-guardar">Guardar Registro</button>
+
+</form>
+
+<form action="exportar_simpatizantes_excel.php" method="POST">
+<button type="submit" class="btn-exportar">Exportar a Excel</button>
+</form>
+
+</div>
+
+<!-- MODAL DE ÉXITO -->
+<div class="modal" id="modalExito">
+    <div class="modal-contenido">
+        <div class="icono">✔</div>
+        <h3>Registro exitoso</h3>
+    </div>
+</div>
+
+<script>
+document.getElementById("formulario").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    let formData = new FormData(this);
+
+    fetch("guardar_simpatizantes.php", {
+        method: "POST",
+        body: formData
+    })
+    .then(response => response.text())
+    .then(data => {
+        if(data.trim() === "OK"){
+
+            // Mostrar modal
+            let modal = document.getElementById("modalExito");
+            modal.style.display = "flex";
+
+            // Refrescar página después de 2 segundos
+            setTimeout(function(){
+                location.reload();
+            }, 2000);
+
+        } else {
+            alert("Error al guardar: " + data);
+        }
+    })
+    .catch(error => {
+        alert("Error al guardar");
+    });
+});
+</script>
+
+</body>
+</html>
